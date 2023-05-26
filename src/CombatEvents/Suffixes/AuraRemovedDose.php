@@ -2,7 +2,6 @@
 
 namespace App\Logic\CombatLog\CombatEvents\Suffixes;
 
-class AuraRemovedDose extends Suffix
+class AuraRemovedDose extends AuraBase
 {
-
 }
