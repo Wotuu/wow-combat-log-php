@@ -17,7 +17,28 @@ class SpellAbsorbed extends SpecialEvent
      */
     public function setParameters(array $parameters): self
     {
+        parent::setParameters($parameters);
+
 
         return $this;
     }
+
+    /**
+     * @return int
+     */
+    public function getOptionalParameterCount(): int
+    {
+        return 3;
+    }
+
+
+    /**
+     * @return int
+     */
+    public function getParameterCount(): int
+    {
+        return 21;
+    }
+
+
 }
