@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes;
+namespace App\Logic\CombatLog\CombatEvents\Suffixes\Energize\V9;
 
 use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\EnergizeInterface;
+use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
 
-class Energize extends Suffix
+class EnergizeV9 extends Suffix implements EnergizeInterface
 {
     private float $amount;
 
@@ -34,28 +36,22 @@ class Energize extends Suffix
         return $this->maxPower;
     }
 
-    /**
-     * @return HasParameters|$this
-     */
     #[\Override]
     public function setParameters(array $parameters): HasParameters
     {
         parent::setParameters($parameters);
 
         $this->amount       = $parameters[0];
-        $this->overEnergize = $parameters[1];
-        $this->powerType    = $parameters[2];
-
-        if (isset($parameters[3])) {
-            $this->maxPower = $parameters[3];
-        }
+        $this->powerType    = $parameters[1];
+        $this->overEnergize = $parameters[2] ?? 0;
+        $this->maxPower     = $parameters[3] ?? 0;
 
         return $this;
     }
 
     public function getOptionalParameterCount(): int
     {
-        return 1;
+        return 2;
     }
 
     public function getParameterCount(): int
