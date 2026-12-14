@@ -53,6 +53,18 @@ if ($event instanceof UnitDied) {
 
 A line that cannot be parsed throws; lines known to carry no event return `null`.
 
+## Command line tool
+
+`bin/wow-combat-log` (installed as `vendor/bin/wow-combat-log`) runs the parser over whole combat log files. It is the reference another implementation of the parser is checked and timed against. Both subcommands take one or more files or directories; directories are read recursively in path order.
+
+```bash
+vendor/bin/wow-combat-log dump WoWCombatLog.txt > events.ndjson
+vendor/bin/wow-combat-log bench --runs=5 logs/
+```
+
+- `dump` parses every line the way a consumer does (the combat log version carries over from each `COMBAT_LOG_VERSION` line to the lines after it, per file) and writes one JSON object per input line to stdout: the event's short class name under `event` followed by every public getter's value, `{"event":null}` for an ignored line, `{"error":"<exception class>"}` for a line that throws. The output is deterministic; its exact format (key order, floats, integers, timestamps, strings) is a contract documented in [docs/dump-format.md](docs/dump-format.md). A count of lines, events, nulls and errors per file goes to stderr.
+- `bench` parses the same input without output and prints a JSON report: files, lines, events, nulls, errors, wall seconds and lines per second per run (`--runs=N`, default 1) with the median and spread, peak memory, the PHP version and the opcache/JIT settings. Reading the files is inside the timed region.
+
 ## Development
 
 ```bash
