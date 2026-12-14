@@ -13,6 +13,8 @@
 
 Exactly one line per input line, in input order, each a JSON object followed by `\n`. Nothing else is written to stdout.
 
+If stdout stops taking data (a write fails or makes no progress), the run stops with a message on stderr and exit code 1, so a truncated dump never ends with exit code 0. Partial writes are retried until all bytes are written.
+
 | Parser result | Line |
 | --- | --- |
 | an event | `{"event":"<class>", ...getters}` (see below) |

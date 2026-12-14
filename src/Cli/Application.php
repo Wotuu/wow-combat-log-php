@@ -13,6 +13,8 @@ final class Application
 {
     public const int EXIT_OK = 0;
 
+    public const int EXIT_OUTPUT_FAILED = 1;
+
     public const int EXIT_USAGE = 2;
 
     private const int OUTPUT_BUFFER_BYTES = 65536;
@@ -52,6 +54,10 @@ TXT;
                 'help', '--help', '-h' => $this->usage(self::EXIT_OK),
                 default => $this->usage(self::EXIT_USAGE),
             };
+        } catch (OutputWriteException $exception) {
+            fwrite($this->stderr, sprintf("%s\n", $exception->getMessage()));
+
+            return self::EXIT_OUTPUT_FAILED;
         } catch (InvalidArgumentException $exception) {
             fwrite($this->stderr, sprintf("%s\n\n", $exception->getMessage()));
 
@@ -84,12 +90,12 @@ TXT;
                 }
 
                 if (strlen($buffer) >= self::OUTPUT_BUFFER_BYTES) {
-                    fwrite($this->stdout, $buffer);
+                    $this->writeAll($this->stdout, $buffer);
                     $buffer = '';
                 }
             });
 
-            fwrite($this->stdout, $buffer);
+            $this->writeAll($this->stdout, $buffer);
             fwrite($this->stderr, $this->encodeReport(['file' => $file] + $counts) . "\n");
 
             foreach ($counts as $key => $count) {
@@ -141,7 +147,7 @@ TXT;
             ];
         }
 
-        fwrite($this->stdout, $this->encodeReport([
+        $this->writeAll($this->stdout, $this->encodeReport([
             'timed_region'            => 'Per run: opening and reading every file line by line, and CombatLogEntry::parseEvent() on every line. File reading is inside the timed region; no output is produced.',
             'files'                   => count($files),
             'lines'                   => $counts['lines'],
@@ -248,6 +254,23 @@ TXT;
     private function encodeReport(array $report, int $flags = 0): string
     {
         return json_encode($report, $flags | JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * fwrite() may write only part of the data (a pipe or a nearly full disk) or nothing at all.
+     *
+     * @param  resource             $stream
+     * @throws OutputWriteException
+     */
+    private function writeAll($stream, string $data): void
+    {
+        $length = strlen($data);
+        for ($offset = 0; $offset < $length; $offset += $written) {
+            $written = fwrite($stream, substr($data, $offset));
+            if ($written === false || $written === 0) {
+                throw new OutputWriteException(sprintf('Unable to write to the output: %d of %d bytes written', $offset, $length));
+            }
+        }
     }
 
     private function usage(int $exitCode): int

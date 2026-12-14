@@ -12,6 +12,7 @@ use SplFileInfo;
 use Wotuu\WowCombatLog\Cli\Application;
 use Wotuu\WowCombatLog\Cli\CombatLogFileReader;
 use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\Tests\Cli\Fixtures\LimitedSinkStream;
 
 final class ApplicationTest extends TestCase
 {
@@ -159,6 +160,52 @@ final class ApplicationTest extends TestCase
             ['file' => $file, 'lines' => 4, 'events' => 2, 'nulls' => 1, 'errors' => 1],
             ['total' => ['files' => 1, 'lines' => 4, 'events' => 2, 'nulls' => 1, 'errors' => 1]],
         ], $reports);
+    }
+
+    #[Test]
+    #[Group('Cli')]
+    public function run_givenDumpToStdoutWithPartialWrites_writesTheWholeDump(): void
+    {
+        // Arrange
+        $file = $this->writeFile('a.txt', [self::UNPARSABLE_LINE, self::IGNORED_EVENT, self::UNPARSABLE_LINE]);
+        LimitedSinkStream::register(5, PHP_INT_MAX, true);
+        $sink = fopen(sprintf('%s://stdout', LimitedSinkStream::PROTOCOL), 'wb');
+        Assert::assertNotFalse($sink);
+
+        try {
+            // Act
+            $exitCode = new Application($sink, $this->stderr)->run(['dump', $file]);
+
+            // Assert
+            Assert::assertSame(Application::EXIT_OK, $exitCode);
+            Assert::assertSame("{\"error\":\"InvalidArgumentException\"}\n{\"event\":null}\n{\"error\":\"InvalidArgumentException\"}\n", LimitedSinkStream::$contents);
+        } finally {
+            fclose($sink);
+            LimitedSinkStream::unregister();
+        }
+    }
+
+    #[Test]
+    #[Group('Cli')]
+    public function run_givenDumpToStdoutThatRunsOutOfSpace_returnsOutputFailedExitCode(): void
+    {
+        // Arrange
+        $file = $this->writeFile('a.txt', [self::UNPARSABLE_LINE, self::IGNORED_EVENT, self::UNPARSABLE_LINE]);
+        LimitedSinkStream::register(PHP_INT_MAX, 20);
+        $sink = fopen(sprintf('%s://stdout', LimitedSinkStream::PROTOCOL), 'wb');
+        Assert::assertNotFalse($sink);
+
+        try {
+            // Act
+            $exitCode = new Application($sink, $this->stderr)->run(['dump', $file]);
+
+            // Assert
+            Assert::assertSame(Application::EXIT_OUTPUT_FAILED, $exitCode);
+            Assert::assertStringContainsString('Unable to write to the output', $this->streamContents($this->stderr));
+        } finally {
+            fclose($sink);
+            LimitedSinkStream::unregister();
+        }
     }
 
     #[Test]
