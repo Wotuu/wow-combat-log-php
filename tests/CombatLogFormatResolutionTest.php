@@ -1,83 +1,83 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog\Tests;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataBuilder;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V20\AdvancedDataV20;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V22\AdvancedDataV22;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9\AdvancedDataV9;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9SoD\AdvancedDataV9SoD;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\V22\AuraAppliedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\V22_1\AuraAppliedV22_1;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\AuraRemovedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\V22\AuraRemovedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\V22_1\AuraRemovedV22_1;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\DamageBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V22\DamageV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLanded\DamageLandedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLanded\V20\DamageLandedV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLanded\V22\DamageLandedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\DamageLandedSupportBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\V20\DamageLandedSupportV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\V22\DamageLandedSupportV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageSupport\DamageSupportBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageSupport\V20\DamageSupportV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageSupport\V22\DamageSupportV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\EnergizeBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\V22\EnergizeV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\V9\EnergizeV9;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\MissedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V20\MissedV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V22\MissedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V9SoD\MissedV9SoD;
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\CombatantInfoBuilder;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V22\CombatantInfoV22;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD\CombatantInfoV9SoD;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\DamageShieldBuilder;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\Versions\V20\DamageShieldV20;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\Versions\V22\DamageShieldV22;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\Versions\V9\DamageShieldV9;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\Versions\V9SoD\DamageShieldV9SoD;
-use App\Logic\CombatLog\SpecialEvents\DamageShieldMissed\DamageShieldMissedBuilder;
-use App\Logic\CombatLog\SpecialEvents\DamageShieldMissed\Versions\V20\DamageShieldMissedV20;
-use App\Logic\CombatLog\SpecialEvents\DamageShieldMissed\Versions\V9\DamageShieldMissedV9;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\DamageSplitBuilder;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V20\DamageSplitV20;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V22\DamageSplitV22;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V9SoD\DamageSplitV9SoD;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\EncounterEndBuilder;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\Versions\V20\EncounterEndV20;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\Versions\V9\EncounterEndV9;
-use App\Logic\CombatLog\SpecialEvents\EncounterStart\EncounterStartBuilder;
-use App\Logic\CombatLog\SpecialEvents\EncounterStart\Versions\V20\EncounterStartV20;
-use App\Logic\CombatLog\SpecialEvents\EncounterStart\Versions\V9\EncounterStartV9;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\EnvironmentalDamageBuilder;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V20\EnvironmentalDamageV20;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V22\EnvironmentalDamageV22;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9\EnvironmentalDamageV9;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9SoD\EnvironmentalDamageV9SoD;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbed\SpellAbsorbedBuilder;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbed\Versions\V20\SpellAbsorbedV20;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbed\Versions\V9\SpellAbsorbedV9;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport\SpellAbsorbedSupportBuilder;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V20\SpellAbsorbedSupportV20;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V9\SpellAbsorbedSupportV9;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V20\AdvancedDataV20;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V22\AdvancedDataV22;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9\AdvancedDataV9;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9SoD\AdvancedDataV9SoD;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\V22\AuraAppliedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\V22_1\AuraAppliedV22_1;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\AuraRemovedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\V22\AuraRemovedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\V22_1\AuraRemovedV22_1;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\DamageBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V22\DamageV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLanded\DamageLandedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLanded\V20\DamageLandedV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLanded\V22\DamageLandedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\DamageLandedSupportBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\V20\DamageLandedSupportV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\V22\DamageLandedSupportV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageSupport\DamageSupportBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageSupport\V20\DamageSupportV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageSupport\V22\DamageSupportV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\EnergizeBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\V22\EnergizeV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\V9\EnergizeV9;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\MissedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V20\MissedV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V22\MissedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V9SoD\MissedV9SoD;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\CombatantInfoBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V22\CombatantInfoV22;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD\CombatantInfoV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\DamageShieldBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\Versions\V20\DamageShieldV20;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\Versions\V22\DamageShieldV22;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\Versions\V9\DamageShieldV9;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\Versions\V9SoD\DamageShieldV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShieldMissed\DamageShieldMissedBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShieldMissed\Versions\V20\DamageShieldMissedV20;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShieldMissed\Versions\V9\DamageShieldMissedV9;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\DamageSplitBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V20\DamageSplitV20;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V22\DamageSplitV22;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V9SoD\DamageSplitV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\EncounterEndBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\Versions\V20\EncounterEndV20;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\Versions\V9\EncounterEndV9;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterStart\EncounterStartBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterStart\Versions\V20\EncounterStartV20;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterStart\Versions\V9\EncounterStartV9;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\EnvironmentalDamageBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V20\EnvironmentalDamageV20;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V22\EnvironmentalDamageV22;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9\EnvironmentalDamageV9;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9SoD\EnvironmentalDamageV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed\SpellAbsorbedBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed\Versions\V20\SpellAbsorbedV20;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed\Versions\V9\SpellAbsorbedV9;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport\SpellAbsorbedSupportBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V20\SpellAbsorbedSupportV20;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V9\SpellAbsorbedSupportV9;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
 use InvalidArgumentException;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('CombatLogVersion')]
-final class CombatLogFormatResolutionTest extends PublicTestCase
+final class CombatLogFormatResolutionTest extends TestCase
 {
     /**
      * @param class-string $builderClassName
@@ -293,8 +293,9 @@ final class CombatLogFormatResolutionTest extends PublicTestCase
     private static function getBuilderClassNames(): array
     {
         $builderClassNames = [];
-        foreach (glob(app_path('Logic/CombatLog/{CombatEvents,CombatEvents/Suffixes,SpecialEvents}/*/*Builder.php'), GLOB_BRACE) ?: [] as $filePath) {
-            $className = sprintf('App\\%s', str_replace(['/', '.php'], ['\\', ''], substr($filePath, strlen(app_path()) + 1)));
+        $sourcePath = sprintf('%s/src', dirname(__DIR__));
+        foreach (glob(sprintf('%s/{CombatEvents,CombatEvents/Suffixes,SpecialEvents}/*/*Builder.php', $sourcePath), GLOB_BRACE) ?: [] as $filePath) {
+            $className = sprintf('Wotuu\\WowCombatLog\\%s', str_replace(['/', '.php'], ['\\', ''], substr($filePath, strlen($sourcePath) + 1)));
             if (class_exists($className) && in_array(ResolvesCombatLogFormat::class, class_uses($className) ?: [], true)) {
                 $builderClassNames[] = $className;
             }

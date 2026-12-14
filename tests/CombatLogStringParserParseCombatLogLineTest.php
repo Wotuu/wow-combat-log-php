@@ -1,14 +1,14 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog\Tests;
 
-use App\Logic\CombatLog\CombatLogStringParser;
+use Wotuu\WowCombatLog\CombatLogStringParser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-class CombatLogStringParserParseCombatLogLineTest extends PublicTestCase
+class CombatLogStringParserParseCombatLogLineTest extends TestCase
 {
     /**
      * @param array<int, mixed> $expected

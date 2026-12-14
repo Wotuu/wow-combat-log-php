@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\V22;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\V22;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraBase;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraBase;
 
 /**
  * Two versions!! One where there's an immunity of sorts, and one where there's not.

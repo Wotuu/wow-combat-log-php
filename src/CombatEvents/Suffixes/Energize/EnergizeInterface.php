@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Energize;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize;
 
 interface EnergizeInterface
 {

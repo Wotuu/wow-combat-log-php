@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Prefixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Prefixes;
 
 /**
  * A spell hitting a building/structure - `SPELL_BUILDING_DAMAGE`, `SPELL_BUILDING_HEAL`.

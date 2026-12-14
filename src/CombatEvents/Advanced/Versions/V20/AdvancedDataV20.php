@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Advanced\Versions\V20;
+namespace Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V20;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataInterface;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 /**
  * SPELL_CAST_SUCCESS,Player-1084-0A6D63A6,"Sadarøn-TarrenMill",0x512,0x0,Creature-0-4242-1841-14566-131436-0000E285EA,"Chosen Blood Matron",0x10a48,0x0,22568,"Ferocious Bite",0x1,Player-1084-0A6D63A6,0000000000000000,295296,370660,8542,2087,3228,0,3|4,47|5,100|5,25|5,685.25,1257.08,1041,5.7142,407

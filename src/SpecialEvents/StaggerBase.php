@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents;
+namespace Wotuu\WowCombatLog\SpecialEvents;
 
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\Guid\Guid;
 use Override;
 
 /**

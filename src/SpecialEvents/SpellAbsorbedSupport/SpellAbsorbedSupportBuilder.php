@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport;
+namespace Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport;
 
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use App\Logic\CombatLog\SpecialEvents\SpecialEventBuilderInterface;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V20\SpellAbsorbedSupportV20;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V9\SpellAbsorbedSupportV9;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEventBuilderInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V20\SpellAbsorbedSupportV20;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport\Versions\V9\SpellAbsorbedSupportV9;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
+use Carbon\Carbon;
 
 class SpellAbsorbedSupportBuilder implements SpecialEventBuilderInterface
 {

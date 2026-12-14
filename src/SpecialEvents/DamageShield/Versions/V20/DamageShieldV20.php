@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\DamageShield\Versions\V20;
+namespace Wotuu\WowCombatLog\SpecialEvents\DamageShield\Versions\V20;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\DamageShieldInterface;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\DamageShieldInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Override;
 
 /**

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Energize\V22;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\V22;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\EnergizeInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\EnergizeInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
 use Override;
 
 class EnergizeV22 extends Suffix implements EnergizeInterface

@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Advanced;
+namespace Wotuu\WowCombatLog\CombatEvents\Advanced;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V20\AdvancedDataV20;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V22\AdvancedDataV22;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9\AdvancedDataV9;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9SoD\AdvancedDataV9SoD;
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V20\AdvancedDataV20;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V22\AdvancedDataV22;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9\AdvancedDataV9;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9SoD\AdvancedDataV9SoD;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
 
 class AdvancedDataBuilder
 {

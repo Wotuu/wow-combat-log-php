@@ -1,16 +1,16 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\UnitDied;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\UnitDied;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\UnitDied;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\UnitDied;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class UnitDiedTest extends PublicTestCase
+final class UnitDiedTest extends TestCase
 {
     private const string UNIT_DIED_EVENT = '3/25/2026 10:38:49.5691  UNIT_DIED,0000000000000000,nil,0x80000000,0x80000000,Creature-0-4241-2526-8814-197398-0002C3ACE6,"Hungry Lasher",0xa48,0x80000000,0';
 

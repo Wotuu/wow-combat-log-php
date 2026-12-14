@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents;
+namespace Wotuu\WowCombatLog\CombatEvents;
 
-use App\Logic\CombatLog\BaseEvent;
-use App\Logic\CombatLog\CombatEvents\GenericData\GenericDataBuilder;
-use App\Logic\CombatLog\CombatEvents\GenericData\GenericDataInterface;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasGenericData;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Prefix;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\BaseEvent;
+use Wotuu\WowCombatLog\CombatEvents\GenericData\GenericDataBuilder;
+use Wotuu\WowCombatLog\CombatEvents\GenericData\GenericDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasGenericData;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Prefix;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
 use Exception;
 
 class CombatLogEvent extends BaseEvent implements HasGenericData

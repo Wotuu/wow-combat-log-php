@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Traits;
+namespace Wotuu\WowCombatLog\CombatEvents\Traits;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 use InvalidArgumentException;
 
 /**

@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\EncounterEnd;
+namespace Wotuu\WowCombatLog\SpecialEvents\EncounterEnd;
 
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\Versions\V20\EncounterEndV20;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\Versions\V9\EncounterEndV9;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use App\Logic\CombatLog\SpecialEvents\SpecialEventBuilderInterface;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\Versions\V20\EncounterEndV20;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\Versions\V9\EncounterEndV9;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEventBuilderInterface;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
+use Carbon\Carbon;
 
 class EncounterEndBuilder implements SpecialEventBuilderInterface
 {

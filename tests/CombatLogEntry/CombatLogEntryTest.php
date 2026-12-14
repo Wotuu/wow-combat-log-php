@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatLogEntry;
+namespace Wotuu\WowCombatLog\Tests\CombatLogEntry;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\ChallengeModeStart;
-use App\Logic\CombatLog\SpecialEvents\ZoneChange;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\ChallengeModeStart;
+use Wotuu\WowCombatLog\SpecialEvents\ZoneChange;
 use Carbon\Exceptions\InvalidFormatException;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 use InvalidArgumentException;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class CombatLogEntryTest extends PublicTestCase
+final class CombatLogEntryTest extends TestCase
 {
     protected function setUp(): void
     {

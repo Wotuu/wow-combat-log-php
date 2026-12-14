@@ -1,0 +1,34 @@
+{
+    "name": "wotuu/wow-combat-log-php",
+    "description": "Parses World of Warcraft combat log lines into typed event objects.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["world of warcraft", "wow", "combat log", "parser"],
+    "homepage": "https://github.com/Wotuu/wow-combat-log-php",
+    "require": {
+        "php": ">=8.4",
+        "ext-ctype": "*",
+        "nesbot/carbon": "^3.8"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wotuu\\WowCombatLog\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Wotuu\\WowCombatLog\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

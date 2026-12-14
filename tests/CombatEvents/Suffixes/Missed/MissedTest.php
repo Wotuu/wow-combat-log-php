@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\Missed;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\Missed;
 
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\MissedInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V20\MissedV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V22\MissedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V9SoD\MissedV9SoD;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\MissedInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V20\MissedV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V22\MissedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V9SoD\MissedV9SoD;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\Guid\Guid;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-class MissedTest extends PublicTestCase
+class MissedTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

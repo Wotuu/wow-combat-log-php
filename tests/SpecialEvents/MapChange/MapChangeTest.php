@@ -1,16 +1,16 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\MapChange;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\MapChange;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\MapChange;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\MapChange;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class MapChangeTest extends PublicTestCase
+final class MapChangeTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

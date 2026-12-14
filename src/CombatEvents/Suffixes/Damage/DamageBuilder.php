@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Damage;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V22\DamageV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\CombatEvents\Suffixes\SuffixBuilderInterface;
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V22\DamageV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\SuffixBuilderInterface;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
 
 class DamageBuilder implements SuffixBuilderInterface
 {

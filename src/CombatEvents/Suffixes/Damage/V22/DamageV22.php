@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V22;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V22;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
 use Override;
 
 class DamageV22 extends DamageV20

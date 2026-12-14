@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9SoD;
+namespace Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9SoD;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataInterface;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 /**
  * 12/9/2024 18:51:23.3640  SPELL_CAST_SUCCESS,Player-5827-01FF533F,"Nikp-LivingFlame-EU",0x511,0x0,0000000000000000,nil,0x80000000,0x80000000,425600,"Horn of Lordaeron",0x1,Player-5827-01FF533F,0000000000000000,100,100,0,0,0,0,0,-1,0,0,0,-8213.53,2012.04,0,1.3086,72

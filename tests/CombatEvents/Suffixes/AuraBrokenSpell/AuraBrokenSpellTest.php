@@ -1,19 +1,19 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\AuraBrokenSpell;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\AuraBrokenSpell;
 
-use App\Logic\CombatLog\CombatEvents\CombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Spell;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraBrokenSpell;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\CombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Spell;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraBrokenSpell;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class AuraBrokenSpellTest extends PublicTestCase
+final class AuraBrokenSpellTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Advanced\Versions\V22;
+namespace Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V22;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataInterface;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 /**
  * 11/9/2024 23:12:35.9931  SWING_DAMAGE,Player-1403-09A74524,\"Llewéllyn-Draenor-EU\",0x512,0x20,Creature-0-4251-2662-13168-213892-00002FDE4F,\"Nightfall Shadowmage\",0xa48,0x1,Player-1403-09A74524,0000000000000000,7826760,7826760,83049,18722,108464,1180,145,0,0,2500000,2500000,0,1433.26,-245.27,2359,5.4636,615,28011,40015,-1,1,0,0,0,nil,nil,nil

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\SpellAbsorbed\Versions\V9;
+namespace Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed\Versions\V9;
 
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbed\SpellAbsorbedInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed\SpellAbsorbedInterface;
 use Override;
 
 /**

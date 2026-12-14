@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\Emote;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\Emote;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\Emote;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\Emote;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Carbon\Carbon;
 use InvalidArgumentException;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('Emote')]
-final class EmoteTest extends PublicTestCase
+final class EmoteTest extends TestCase
 {
     #[Test]
     #[DataProvider('parseEvent_givenEmoteEvent_returnsCorrectValues_DataProvider')]

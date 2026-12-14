@@ -1,16 +1,16 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\DamageSplit;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\DamageSplit;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\DamageSplitInterface;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\DamageSplitInterface;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class DamageSplitTest extends PublicTestCase
+final class DamageSplitTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

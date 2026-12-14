@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V22;
+namespace Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V22;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Override;
 
 /**

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9;
+namespace Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataInterface;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 /**
  * SPELL_CAST_SUCCESS,Player-4904-00BE51D0,"Laronia-ClassicPTRRealm1",0x511,0x0,0000000000000000,nil,0x80000000,0x80000000,768,"Cat Form",0x1,Player-4904-00BE51D0,0000000000000000,59,100,4996,104,4644,0,6032,7311,1223,-339.18,94.39,220,3.3890,200

@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V22;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V22;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\MissedInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\Guid\Guid;
-use App\Logic\CombatLog\Guid\MissType\Block;
-use App\Logic\CombatLog\Guid\MissType\Resist;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\MissedInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\Guid\MissType\Block;
+use Wotuu\WowCombatLog\Guid\MissType\Resist;
 use InvalidArgumentException;
 use Override;
 

@@ -1,21 +1,21 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\EncounterEnd;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\EncounterEnd;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\EncounterEndBuilder;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\Versions\V20\EncounterEndV20;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\Versions\V9\EncounterEndV9;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\EncounterEndBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\Versions\V20\EncounterEndV20;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\Versions\V9\EncounterEndV9;
+use Carbon\Carbon;
 use InvalidArgumentException;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class EncounterEndTest extends PublicTestCase
+final class EncounterEndTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

@@ -1,23 +1,23 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\CombatLogVersion;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\CombatLogVersion;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\CombatLogVersion as CombatLogVersionEvent;
-use App\Logic\CombatLog\SpecialEvents\Interfaces\HasCombatLogVersionInterface;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\CombatLogVersion as CombatLogVersionEvent;
+use Wotuu\WowCombatLog\SpecialEvents\Interfaces\HasCombatLogVersionInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Exception;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('CombatLogVersion')]
-final class CombatLogVersionTest extends PublicTestCase
+final class CombatLogVersionTest extends TestCase
 {
     #[Test]
     #[DataProvider('getVersionLong_givenCombatLogVersionEvent_returnsCorrectVersionLong_DataProvider')]

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\Guid\MissType;
+namespace Wotuu\WowCombatLog\Guid\MissType;
 
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 class Parry extends Guid
 {

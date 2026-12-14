@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Advanced;
+namespace Wotuu\WowCombatLog\CombatEvents\Advanced;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 interface AdvancedDataInterface extends HasParameters
 {

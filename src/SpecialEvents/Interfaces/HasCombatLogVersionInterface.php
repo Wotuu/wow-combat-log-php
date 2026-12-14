@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\Interfaces;
+namespace Wotuu\WowCombatLog\SpecialEvents\Interfaces;
 
 interface HasCombatLogVersionInterface
 {

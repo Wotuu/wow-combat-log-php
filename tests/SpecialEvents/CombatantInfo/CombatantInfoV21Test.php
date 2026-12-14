@@ -1,21 +1,21 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\CombatantInfo;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\CombatantInfo;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogStringParser;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogStringParser;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Exception;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-class CombatantInfoV21Test extends PublicTestCase
+class CombatantInfoV21Test extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

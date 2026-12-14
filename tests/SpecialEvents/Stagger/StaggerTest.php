@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\Stagger;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\Stagger;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\StaggerBase;
-use App\Logic\CombatLog\SpecialEvents\StaggerClear;
-use App\Logic\CombatLog\SpecialEvents\StaggerPrevented;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\StaggerBase;
+use Wotuu\WowCombatLog\SpecialEvents\StaggerClear;
+use Wotuu\WowCombatLog\SpecialEvents\StaggerPrevented;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('SpecialEvent')]
 #[Group('Stagger')]
-final class StaggerTest extends PublicTestCase
+final class StaggerTest extends TestCase
 {
     #[Test]
     #[DataProvider('parseEvent_givenStaggerEvent_returnsSourceAndAmount_dataProvider')]

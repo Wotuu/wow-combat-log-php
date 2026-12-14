@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 use Override;
 
 abstract class EmpowerLevelBase extends Suffix

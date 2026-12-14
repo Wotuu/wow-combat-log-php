@@ -1,17 +1,17 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\ChallengeModeStart;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\ChallengeModeStart;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\ChallengeModeStart;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\ChallengeModeStart;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class ChallengeModeStartTest extends PublicTestCase
+final class ChallengeModeStartTest extends TestCase
 {
     /**
      * @param array<int, int> $expectedAffixIds

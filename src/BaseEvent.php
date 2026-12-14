@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog;
 
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 
 abstract class BaseEvent
 {

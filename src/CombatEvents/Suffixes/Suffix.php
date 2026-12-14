@@ -1,19 +1,18 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\AuraRemovedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\DamageBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLanded\DamageLandedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\DamageLandedSupportBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageSupport\DamageSupportBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\EnergizeBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\MissedBuilder;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\AuraRemovedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\DamageBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLanded\DamageLandedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\DamageLandedSupportBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageSupport\DamageSupportBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\EnergizeBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\MissedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
 use Exception;
-use Illuminate\Support\Str;
 
 abstract class Suffix implements HasParameters
 {
@@ -182,7 +181,7 @@ abstract class Suffix implements HasParameters
         }
 
         foreach (self::SUFFIX_CLASS_MAPPING as $prefix => $className) {
-            if (Str::endsWith($eventName, $prefix)) {
+            if (str_ends_with($eventName, $prefix)) {
                 // is_subclass_of() answers this from the class name, so a builder no longer has an
                 // instance built and thrown away before create() is called on it.
                 if (is_subclass_of($className, SuffixBuilderInterface::class)) {

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\SpellAbsorbed;
+namespace Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 
 interface SpellAbsorbedInterface extends HasParameters
 {

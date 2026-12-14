@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\Guid\Guid;
 use Override;
 
 class HealSupport extends Heal

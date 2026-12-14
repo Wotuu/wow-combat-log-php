@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents;
+namespace Wotuu\WowCombatLog\SpecialEvents;
 
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 
 interface SpecialEventBuilderInterface
 {

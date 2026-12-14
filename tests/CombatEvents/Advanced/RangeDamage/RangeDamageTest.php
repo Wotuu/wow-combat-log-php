@@ -1,21 +1,21 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Advanced\RangeDamage;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Advanced\RangeDamage;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataInterface;
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\GenericData\GenericDataInterface;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Range;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\GenericData\GenericDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Range;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class RangeDamageTest extends PublicTestCase
+final class RangeDamageTest extends TestCase
 {
     /**
      * @throws \Exception

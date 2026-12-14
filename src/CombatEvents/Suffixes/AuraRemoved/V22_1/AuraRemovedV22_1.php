@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\V22_1;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\V22_1;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraBase;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\AuraRemovedInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraBase;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\AuraRemovedInterface;
 use Override;
 
 class AuraRemovedV22_1 extends AuraBase implements AuraRemovedInterface

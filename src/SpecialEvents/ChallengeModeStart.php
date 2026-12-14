@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents;
+namespace Wotuu\WowCombatLog\SpecialEvents;
 
-use App\Logic\CombatLog\SpecialEvents\Interfaces\HasCombatLogDungeonContextInterface;
+use Wotuu\WowCombatLog\SpecialEvents\Interfaces\HasCombatLogDungeonContextInterface;
 use Override;
 
 /**

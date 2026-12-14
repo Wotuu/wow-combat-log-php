@@ -1,19 +1,19 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\RioLogVersion;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\RioLogVersion;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\RioLogVersion;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\RioLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('RioLogVersion')]
-final class RioLogVersionTest extends PublicTestCase
+final class RioLogVersionTest extends TestCase
 {
     #[Test]
     #[DataProvider('parseEvent_givenRioLogVersionEvent_returnsCorrectValues_DataProvider')]

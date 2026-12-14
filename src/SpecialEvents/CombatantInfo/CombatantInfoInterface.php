@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\CombatantInfo;
+namespace Wotuu\WowCombatLog\SpecialEvents\CombatantInfo;
 
-use App\Logic\CombatLog\Guid\Player;
+use Wotuu\WowCombatLog\Guid\Player;
 
 interface CombatantInfoInterface
 {

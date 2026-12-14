@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\CombatantInfo;
+namespace Wotuu\WowCombatLog\SpecialEvents\CombatantInfo;
 
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V22\CombatantInfoV22;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD\CombatantInfoV9SoD;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use App\Logic\CombatLog\SpecialEvents\SpecialEventBuilderInterface;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V22\CombatantInfoV22;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD\CombatantInfoV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEventBuilderInterface;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
+use Carbon\Carbon;
 
 class CombatantInfoBuilder implements SpecialEventBuilderInterface
 {

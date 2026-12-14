@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Missed;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed;
 
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 interface MissedInterface
 {

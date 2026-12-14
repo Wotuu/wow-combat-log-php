@@ -1,21 +1,21 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Advanced\SwingDamage;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Advanced\SwingDamage;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\AdvancedDataInterface;
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\GenericData\GenericDataInterface;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Swing;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\AdvancedDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\GenericData\GenericDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Swing;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class SwingDamageTest extends PublicTestCase
+final class SwingDamageTest extends TestCase
 {
     /**
      * @throws \Exception

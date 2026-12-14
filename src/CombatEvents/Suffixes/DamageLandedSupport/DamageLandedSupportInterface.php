@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
 
 interface DamageLandedSupportInterface extends DamageInterface
 {

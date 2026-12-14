@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Prefixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Prefixes;
 
 class Spell extends Range
 {

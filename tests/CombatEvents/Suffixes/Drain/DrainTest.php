@@ -1,23 +1,23 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\Drain;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\Drain;
 
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Spell;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Drain;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Spell;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Drain;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use Error;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('Suffix')]
 #[Group('Drain')]
-final class DrainTest extends PublicTestCase
+final class DrainTest extends TestCase
 {
     #[Test]
     #[DataProvider('parseEvent_givenSpellDrainEvent_returnsAmountPowerTypeExtraAmountAndMaxPower_dataProvider')]

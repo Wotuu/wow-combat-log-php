@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\DamageSplit;
+namespace Wotuu\WowCombatLog\SpecialEvents\DamageSplit;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 
 /**
  * Functionally the same as SPELL_DAMAGE

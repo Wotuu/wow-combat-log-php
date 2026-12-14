@@ -1,26 +1,25 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Prefixes;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Prefixes;
 
-use App\Logic\CombatLog\CombatEvents\Prefixes\Prefix;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Range;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Spell;
-use App\Logic\CombatLog\CombatEvents\Prefixes\SpellBuilding;
-use App\Logic\CombatLog\CombatEvents\Prefixes\SpellPeriodic;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Swing;
-use App\Logic\CombatLog\CombatEvents\Prefixes\SwingDamageLandedSupport;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Prefix;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Range;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Spell;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\SpellBuilding;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\SpellPeriodic;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Swing;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\SwingDamageLandedSupport;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use Exception;
-use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('Prefix')]
-final class PrefixTest extends PublicTestCase
+final class PrefixTest extends TestCase
 {
     #[Test]
     #[DataProvider('createFromEventName_givenAnEventName_returnsTheMostSpecificPrefix_DataProvider')]
@@ -74,7 +73,7 @@ final class PrefixTest extends PublicTestCase
     }
 
     /**
-     * The invariant behind #4071: createFromEventName() returns the first Str::startsWith hit, so an entry listed
+     * The invariant behind #4071: createFromEventName() returns the first str_starts_with hit, so an entry listed
      * below one of its own prefixes can never be reached. Asserting the ordering directly catches a future entry
      * that the per-event-name table above would not think to cover.
      */
@@ -90,7 +89,7 @@ final class PrefixTest extends PublicTestCase
         $unreachable = [];
         foreach ($prefixes as $index => $prefix) {
             foreach (array_slice($prefixes, 0, $index) as $earlierPrefix) {
-                if (Str::startsWith($prefix, $earlierPrefix)) {
+                if (str_starts_with($prefix, $earlierPrefix)) {
                     $unreachable[] = sprintf('%s is unreachable: %s is listed above it', $prefix, $earlierPrefix);
                 }
             }

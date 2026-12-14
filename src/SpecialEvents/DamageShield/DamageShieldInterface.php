@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\DamageShield;
+namespace Wotuu\WowCombatLog\SpecialEvents\DamageShield;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 
 interface DamageShieldInterface extends HasParameters
 {

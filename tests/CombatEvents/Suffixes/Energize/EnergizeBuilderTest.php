@@ -1,17 +1,17 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\Energize;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\Energize;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\EnergizeBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\V22\EnergizeV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Energize\V9\EnergizeV9;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\EnergizeBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\V22\EnergizeV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Energize\V9\EnergizeV9;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class EnergizeBuilderTest extends PublicTestCase
+final class EnergizeBuilderTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

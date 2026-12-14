@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Logic\CombatLog\Guid;
+namespace Wotuu\WowCombatLog\Guid;
 
-use App\Logic\CombatLog\Guid\MissType\Absorb;
-use App\Logic\CombatLog\Guid\MissType\Block;
-use App\Logic\CombatLog\Guid\MissType\Deflect;
-use App\Logic\CombatLog\Guid\MissType\Dodge;
-use App\Logic\CombatLog\Guid\MissType\Evade;
-use App\Logic\CombatLog\Guid\MissType\Immune;
-use App\Logic\CombatLog\Guid\MissType\Miss;
-use App\Logic\CombatLog\Guid\MissType\Parry;
-use App\Logic\CombatLog\Guid\MissType\Reflect;
-use App\Logic\CombatLog\Guid\MissType\Resist;
+use Wotuu\WowCombatLog\Guid\MissType\Absorb;
+use Wotuu\WowCombatLog\Guid\MissType\Block;
+use Wotuu\WowCombatLog\Guid\MissType\Deflect;
+use Wotuu\WowCombatLog\Guid\MissType\Dodge;
+use Wotuu\WowCombatLog\Guid\MissType\Evade;
+use Wotuu\WowCombatLog\Guid\MissType\Immune;
+use Wotuu\WowCombatLog\Guid\MissType\Miss;
+use Wotuu\WowCombatLog\Guid\MissType\Parry;
+use Wotuu\WowCombatLog\Guid\MissType\Reflect;
+use Wotuu\WowCombatLog\Guid\MissType\Resist;
 use Stringable;
 
 abstract class Guid implements Stringable

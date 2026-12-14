@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog;
 
 /**
  * A family of WoW clients whose combat log formats evolve along one line. Versions of different

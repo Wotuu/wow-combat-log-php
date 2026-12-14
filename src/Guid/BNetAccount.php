@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\Guid;
+namespace Wotuu\WowCombatLog\Guid;
 
 class BNetAccount extends Guid
 {

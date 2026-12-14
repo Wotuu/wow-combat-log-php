@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V20;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V20;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\DamageInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
 use Override;
 
 class DamageV20 extends Suffix implements DamageInterface

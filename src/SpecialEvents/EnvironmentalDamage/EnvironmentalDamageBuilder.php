@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage;
+namespace Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage;
 
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V20\EnvironmentalDamageV20;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V22\EnvironmentalDamageV22;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9\EnvironmentalDamageV9;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9SoD\EnvironmentalDamageV9SoD;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use App\Logic\CombatLog\SpecialEvents\SpecialEventBuilderInterface;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V20\EnvironmentalDamageV20;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V22\EnvironmentalDamageV22;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9\EnvironmentalDamageV9;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9SoD\EnvironmentalDamageV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEventBuilderInterface;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
+use Carbon\Carbon;
 
 class EnvironmentalDamageBuilder implements SpecialEventBuilderInterface
 {

@@ -1,21 +1,21 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Advanced\AdvancedData;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Advanced\AdvancedData;
 
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9\AdvancedDataV9;
-use App\Logic\CombatLog\CombatEvents\Advanced\Versions\V9SoD\AdvancedDataV9SoD;
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9\AdvancedDataV9;
+use Wotuu\WowCombatLog\CombatEvents\Advanced\Versions\V9SoD\AdvancedDataV9SoD;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('AdvancedData')]
-final class AdvancedDataClassicTest extends PublicTestCase
+final class AdvancedDataClassicTest extends TestCase
 {
     /**
      * @param array<int, int> $expectedPowerType

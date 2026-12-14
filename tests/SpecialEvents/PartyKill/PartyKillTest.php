@@ -1,17 +1,17 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\PartyKill;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\PartyKill;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\Guid\Player;
-use App\Logic\CombatLog\SpecialEvents\PartyKill;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\Guid\Player;
+use Wotuu\WowCombatLog\SpecialEvents\PartyKill;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class PartyKillTest extends PublicTestCase
+final class PartyKillTest extends TestCase
 {
     private const string PARTY_KILL_EVENT = '3/25/2026 10:38:49.5691  PARTY_KILL,Player-3674-0B71E4D2,"Whisker-TwistingNether-EU",0x512,0x80000000,Creature-0-4241-2526-8814-197398-0002C3ACE6,"Hungry Lasher",0xa48,0x80000000,0';
 

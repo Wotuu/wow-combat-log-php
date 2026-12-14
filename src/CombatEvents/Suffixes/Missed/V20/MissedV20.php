@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Missed\V20;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\V20;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Missed\MissedInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Missed\MissedInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\Guid\Guid;
 use InvalidArgumentException;
 use Override;
 

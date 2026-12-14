@@ -1,11 +1,10 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Prefixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Prefixes;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
 use Exception;
-use Illuminate\Support\Str;
 
 abstract class Prefix implements HasParameters
 {
@@ -35,7 +34,7 @@ abstract class Prefix implements HasParameters
     ];
 
     /**
-     * Ordered longest-prefix-first, because {@see createFromEventName()} returns the first Str::startsWith hit:
+     * Ordered longest-prefix-first, because {@see createFromEventName()} returns the first str_starts_with hit:
      * any entry listed below one of its own prefixes is unreachable. PREFIX_SPELL used to sit above
      * PREFIX_SPELL_PERIODIC/PREFIX_SPELL_BUILDING, which is how those two classes became dead code (#4071).
      * PrefixTest pins the ordering so it cannot silently regress again.
@@ -96,7 +95,7 @@ abstract class Prefix implements HasParameters
         }
 
         foreach (self::PREFIX_CLASS_MAPPING as $prefix => $className) {
-            if (Str::startsWith($eventName, $prefix)) {
+            if (str_starts_with($eventName, $prefix)) {
                 if (count(self::$resolvedClassNames) < self::RESOLVED_CLASS_NAME_LIMIT) {
                     self::$resolvedClassNames[$eventName] = $className;
                 }

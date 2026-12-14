@@ -1,15 +1,14 @@
 <?php
 
-namespace App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog;
 
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\CombatLogEvent;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\CombatLogEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Carbon\Exceptions\InvalidFormatException;
 use Error;
 use Exception;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
+use Carbon\Carbon;
 use InvalidArgumentException;
 
 class CombatLogEntry
@@ -104,7 +103,7 @@ class CombatLogEntry
 
         if (!$mayParseEvent) {
             foreach ($eventWhiteList as $whiteListedName) {
-                if ($mayParseEvent = Str::startsWith($eventData, $whiteListedName)) {
+                if ($mayParseEvent = $whiteListedName !== '' && str_starts_with($eventData, $whiteListedName)) {
                     break;
                 }
             }

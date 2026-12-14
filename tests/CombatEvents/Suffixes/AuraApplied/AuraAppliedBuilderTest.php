@@ -1,18 +1,18 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\AuraApplied;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedBuilder;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\V22\AuraAppliedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied\V22_1\AuraAppliedV22_1;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\AuraAppliedBuilder;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\V22\AuraAppliedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied\V22_1\AuraAppliedV22_1;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class AuraAppliedBuilderTest extends PublicTestCase
+final class AuraAppliedBuilderTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

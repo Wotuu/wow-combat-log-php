@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\GenericData;
+namespace Wotuu\WowCombatLog\CombatEvents\GenericData;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 interface GenericDataInterface extends HasParameters
 {

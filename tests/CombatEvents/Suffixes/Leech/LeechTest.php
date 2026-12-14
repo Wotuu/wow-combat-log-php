@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\Leech;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\Leech;
 
-use App\Logic\CombatLog\CombatEvents\AdvancedCombatLogEvent;
-use App\Logic\CombatLog\CombatEvents\Prefixes\SpellPeriodic;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Leech;
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\AdvancedCombatLogEvent;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\SpellPeriodic;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Leech;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('Suffix')]
 #[Group('Leech')]
-final class LeechTest extends PublicTestCase
+final class LeechTest extends TestCase
 {
     #[Test]
     #[DataProvider('parseEvent_givenSpellPeriodicLeechEvent_returnsAmountPowerTypeAndExtraAmount_dataProvider')]

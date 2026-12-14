@@ -1,23 +1,23 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents;
 
-use App\Logic\CombatLog\CombatEvents\Prefixes\Prefix;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Spell;
-use App\Logic\CombatLog\CombatEvents\Prefixes\Swing;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Absorbed;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraBrokenSpell;
-use App\Logic\CombatLog\CombatEvents\Suffixes\CastSuccess;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V22\DamageV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Heal;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Prefix;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Spell;
+use Wotuu\WowCombatLog\CombatEvents\Prefixes\Swing;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Absorbed;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraBrokenSpell;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\CastSuccess;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V22\DamageV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Heal;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use Exception;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 /**
  * Guards the memoisation in Prefix/Suffix::createFromEventName(). Both remember the concrete class
@@ -26,7 +26,7 @@ use Tests\TestCases\PublicTestCase;
  */
 #[Group('CombatLog')]
 #[Group('AffixResolution')]
-final class AffixResolutionTest extends PublicTestCase
+final class AffixResolutionTest extends TestCase
 {
     #[Test]
     public function createFromEventName_givenRepeatedCalls_returnsADistinctInstanceEachTime(): void

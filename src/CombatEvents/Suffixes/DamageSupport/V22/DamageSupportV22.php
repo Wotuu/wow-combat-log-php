@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\DamageSupport\V22;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageSupport\V22;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageSupport\DamageSupportInterface;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage\V20\DamageV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageSupport\DamageSupportInterface;
+use Wotuu\WowCombatLog\Guid\Guid;
 use Override;
 
 /**

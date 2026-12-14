@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\Damage;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\Damage;
 
 interface DamageInterface
 {

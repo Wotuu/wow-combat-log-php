@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents;
+namespace Wotuu\WowCombatLog\SpecialEvents;
 
-use App\Logic\CombatLog\CombatLogVersion as CombatLogVersionConstant;
-use App\Logic\CombatLog\SpecialEvents\Interfaces\HasCombatLogVersionInterface;
-use App\Logic\CombatLog\SpecialEvents\Traits\ComputesVersionLong;
+use Wotuu\WowCombatLog\CombatLogVersion as CombatLogVersionConstant;
+use Wotuu\WowCombatLog\SpecialEvents\Interfaces\HasCombatLogVersionInterface;
+use Wotuu\WowCombatLog\SpecialEvents\Traits\ComputesVersionLong;
 use Exception;
 use Override;
 

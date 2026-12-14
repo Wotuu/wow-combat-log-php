@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\Traits;
+namespace Wotuu\WowCombatLog\Traits;
 
-use App\Logic\CombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogLineage;
 use InvalidArgumentException;
 
 /**

@@ -1,22 +1,22 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\SpecialEvents\Enchant;
+namespace Wotuu\WowCombatLog\Tests\SpecialEvents\Enchant;
 
-use App\Logic\CombatLog\CombatLogEntry;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\EnchantApplied;
-use App\Logic\CombatLog\SpecialEvents\EnchantBase;
-use App\Logic\CombatLog\SpecialEvents\EnchantRemoved;
+use Wotuu\WowCombatLog\CombatLogEntry;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\EnchantApplied;
+use Wotuu\WowCombatLog\SpecialEvents\EnchantBase;
+use Wotuu\WowCombatLog\SpecialEvents\EnchantRemoved;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('SpecialEvent')]
 #[Group('Enchant')]
-final class EnchantTest extends PublicTestCase
+final class EnchantTest extends TestCase
 {
     #[Test]
     #[DataProvider('parseEvent_givenEnchantEvent_returnsSpellAndItem_dataProvider')]

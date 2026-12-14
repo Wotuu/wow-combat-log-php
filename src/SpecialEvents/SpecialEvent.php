@@ -1,21 +1,21 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents;
+namespace Wotuu\WowCombatLog\SpecialEvents;
 
-use App\Logic\CombatLog\BaseEvent;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\CombatantInfoBuilder;
-use App\Logic\CombatLog\SpecialEvents\DamageShield\DamageShieldBuilder;
-use App\Logic\CombatLog\SpecialEvents\DamageShieldMissed\DamageShieldMissedBuilder;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\DamageSplitBuilder;
-use App\Logic\CombatLog\SpecialEvents\EncounterEnd\EncounterEndBuilder;
-use App\Logic\CombatLog\SpecialEvents\EncounterStart\EncounterStartBuilder;
-use App\Logic\CombatLog\SpecialEvents\EnvironmentalDamage\EnvironmentalDamageBuilder;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbed\SpellAbsorbedBuilder;
-use App\Logic\CombatLog\SpecialEvents\SpellAbsorbedSupport\SpellAbsorbedSupportBuilder;
+use Wotuu\WowCombatLog\BaseEvent;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\CombatantInfoBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShield\DamageShieldBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\DamageShieldMissed\DamageShieldMissedBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\DamageSplitBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterEnd\EncounterEndBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterStart\EncounterStartBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\EnvironmentalDamageBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbed\SpellAbsorbedBuilder;
+use Wotuu\WowCombatLog\SpecialEvents\SpellAbsorbedSupport\SpellAbsorbedSupportBuilder;
 use Exception;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 
 abstract class SpecialEvent extends BaseEvent implements HasParameters
 {

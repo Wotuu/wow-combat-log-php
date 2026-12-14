@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\DamageSplit;
+namespace Wotuu\WowCombatLog\SpecialEvents\DamageSplit;
 
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V20\DamageSplitV20;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V22\DamageSplitV22;
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V9SoD\DamageSplitV9SoD;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
-use App\Logic\CombatLog\SpecialEvents\SpecialEventBuilderInterface;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
-use Illuminate\Support\Carbon;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V20\DamageSplitV20;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V22\DamageSplitV22;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V9SoD\DamageSplitV9SoD;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEventBuilderInterface;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
+use Carbon\Carbon;
 
 class DamageSplitBuilder implements SpecialEventBuilderInterface
 {

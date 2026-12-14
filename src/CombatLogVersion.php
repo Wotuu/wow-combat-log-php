@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog;
 
 class CombatLogVersion
 {

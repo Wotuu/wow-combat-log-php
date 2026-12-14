@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Prefixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Prefixes;
 
 /**
  * A periodic (over time) tick of a spell - `SPELL_PERIODIC_DAMAGE`, `SPELL_PERIODIC_HEAL`, ...

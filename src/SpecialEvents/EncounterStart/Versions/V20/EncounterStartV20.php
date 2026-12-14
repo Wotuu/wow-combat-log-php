@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\EncounterStart\Versions\V20;
+namespace Wotuu\WowCombatLog\SpecialEvents\EncounterStart\Versions\V20;
 
-use App\Logic\CombatLog\SpecialEvents\EncounterStart\EncounterStartInterface;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\EncounterStart\EncounterStartInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Override;
 
 /**

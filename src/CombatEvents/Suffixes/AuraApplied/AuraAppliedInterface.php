@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\AuraApplied;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraApplied;
 
 interface AuraAppliedInterface
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\GenericData;
+namespace Wotuu\WowCombatLog\CombatEvents\GenericData;
 
-use App\Logic\CombatLog\CombatEvents\GenericData\Versions\All\GenericDataAll;
+use Wotuu\WowCombatLog\CombatEvents\GenericData\Versions\All\GenericDataAll;
 
 class GenericDataBuilder
 {

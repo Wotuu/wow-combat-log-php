@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\EncounterStart;
+namespace Wotuu\WowCombatLog\SpecialEvents\EncounterStart;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 
 interface EncounterStartInterface extends HasParameters
 {

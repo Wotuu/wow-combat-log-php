@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\GenericData\Versions\All;
+namespace Wotuu\WowCombatLog\CombatEvents\GenericData\Versions\All;
 
-use App\Logic\CombatLog\CombatEvents\GenericData\GenericDataInterface;
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
-use App\Logic\CombatLog\CombatEvents\Traits\ValidatesParameterCount;
-use App\Logic\CombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\CombatEvents\GenericData\GenericDataInterface;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Traits\ValidatesParameterCount;
+use Wotuu\WowCombatLog\Guid\Guid;
 
 /**
  * The name/flag fields are cheap array reads and stay eagerly assigned in {@see setParameters()}; only the

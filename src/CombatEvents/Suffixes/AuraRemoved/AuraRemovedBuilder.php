@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\V22\AuraRemovedV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\AuraRemoved\V22_1\AuraRemovedV22_1;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\CombatEvents\Suffixes\SuffixBuilderInterface;
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
-use App\Logic\CombatLog\Traits\ResolvesCombatLogFormat;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\V22\AuraRemovedV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\AuraRemoved\V22_1\AuraRemovedV22_1;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\SuffixBuilderInterface;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\Traits\ResolvesCombatLogFormat;
 
 class AuraRemovedBuilder implements SuffixBuilderInterface
 {

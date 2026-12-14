@@ -1,18 +1,18 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog;
+namespace Wotuu\WowCombatLog\Tests;
 
-use App\Logic\CombatLog\CombatLogLineage;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatLogLineage;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
 #[Group('CombatLog')]
 #[Group('CombatLogVersion')]
-final class CombatLogLineageTest extends PublicTestCase
+final class CombatLogLineageTest extends TestCase
 {
     #[Test]
     #[DataProvider('fromCombatLogVersion_givenACombatLogVersion_returnsItsLineage_DataProvider')]

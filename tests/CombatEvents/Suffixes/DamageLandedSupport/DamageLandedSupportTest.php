@@ -1,18 +1,18 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport;
+namespace Wotuu\WowCombatLog\Tests\CombatEvents\Suffixes\DamageLandedSupport;
 
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\DamageLandedSupportInterface;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\V20\DamageLandedSupportV20;
-use App\Logic\CombatLog\CombatEvents\Suffixes\DamageLandedSupport\V22\DamageLandedSupportV22;
-use App\Logic\CombatLog\CombatEvents\Suffixes\Suffix;
-use App\Logic\CombatLog\CombatLogVersion;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\DamageLandedSupportInterface;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\V20\DamageLandedSupportV20;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\DamageLandedSupport\V22\DamageLandedSupportV22;
+use Wotuu\WowCombatLog\CombatEvents\Suffixes\Suffix;
+use Wotuu\WowCombatLog\CombatLogVersion;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-class DamageLandedSupportTest extends PublicTestCase
+class DamageLandedSupportTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

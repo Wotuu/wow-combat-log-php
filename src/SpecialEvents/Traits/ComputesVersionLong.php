@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\Traits;
+namespace Wotuu\WowCombatLog\SpecialEvents\Traits;
 
 trait ComputesVersionLong
 {

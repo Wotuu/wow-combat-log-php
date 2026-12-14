@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD;
+namespace Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD;
 
-use App\Logic\CombatLog\CombatLogStringParser;
-use App\Logic\CombatLog\Guid\Guid;
-use App\Logic\CombatLog\Guid\Player;
-use App\Logic\CombatLog\SpecialEvents\CombatantInfo\CombatantInfoInterface;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\CombatLogStringParser;
+use Wotuu\WowCombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\Guid\Player;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\CombatantInfoInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Exception;
 use Override;
 

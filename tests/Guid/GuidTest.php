@@ -1,19 +1,19 @@
 <?php
 
-namespace Tests\Unit\App\Logic\CombatLog\Guid;
+namespace Wotuu\WowCombatLog\Tests\Guid;
 
-use App\Logic\CombatLog\Guid\Creature;
-use App\Logic\CombatLog\Guid\Guid;
-use App\Logic\CombatLog\Guid\MissType\Absorb;
-use App\Logic\CombatLog\Guid\MissType\Miss;
-use App\Logic\CombatLog\Guid\Player;
+use Wotuu\WowCombatLog\Guid\Creature;
+use Wotuu\WowCombatLog\Guid\Guid;
+use Wotuu\WowCombatLog\Guid\MissType\Absorb;
+use Wotuu\WowCombatLog\Guid\MissType\Miss;
+use Wotuu\WowCombatLog\Guid\Player;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use Tests\TestCases\PublicTestCase;
+use PHPUnit\Framework\TestCase;
 
-final class GuidTest extends PublicTestCase
+final class GuidTest extends TestCase
 {
     #[Test]
     #[Group('CombatLog')]

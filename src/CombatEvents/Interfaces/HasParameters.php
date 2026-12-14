@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Interfaces;
+namespace Wotuu\WowCombatLog\CombatEvents\Interfaces;
 
 interface HasParameters
 {

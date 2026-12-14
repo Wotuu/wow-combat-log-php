@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Logic\CombatLog\CombatEvents\Suffixes;
+namespace Wotuu\WowCombatLog\CombatEvents\Suffixes;
 
 class Dispel extends SpellTargetBase
 {

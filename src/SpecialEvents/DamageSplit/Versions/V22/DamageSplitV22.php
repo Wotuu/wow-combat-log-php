@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\DamageSplit\Versions\V22;
+namespace Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V22;
 
-use App\Logic\CombatLog\SpecialEvents\DamageSplit\DamageSplitInterface;
-use App\Logic\CombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\DamageSplitInterface;
+use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Override;
 
 /**

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Logic\CombatLog\SpecialEvents\EncounterEnd;
+namespace Wotuu\WowCombatLog\SpecialEvents\EncounterEnd;
 
-use App\Logic\CombatLog\CombatEvents\Interfaces\HasParameters;
+use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 
 interface EncounterEndInterface extends HasParameters
 {
