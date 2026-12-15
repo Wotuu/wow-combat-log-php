@@ -1,0 +1,40 @@
+#!/usr/bin/env php
+<?php
+
+use Wotuu\WowCombatLog\Cli\Application;
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
+$autoloadCandidates = [
+    $GLOBALS['_composer_autoload_path'] ?? null,
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+foreach ($autoloadCandidates as $autoloadCandidate) {
+    if ($autoloadCandidate !== null && is_file($autoloadCandidate)) {
+        require $autoloadCandidate;
+        break;
+    }
+}
+
+if (!class_exists(Application::class)) {
+    fwrite(STDERR, "Unable to find the Composer autoloader; run composer install first.\n");
+    exit(1);
+}
+
+// The dump format must not depend on the host: timestamps are parsed as wall-clock time without DST shifts,
+// floats use shortest round-trip rendering, and warnings never reach stdout. The parser's numeric-string
+// coercions raise a deprecation per line, which would bury every other message.
+date_default_timezone_set('UTC');
+setlocale(LC_ALL, 'C');
+ini_set('serialize_precision', '-1');
+ini_set('display_errors', 'stderr');
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
+
+/** @var list<string> $arguments */
+$arguments = array_slice($_SERVER['argv'] ?? [], 1);
+
+exit(new Application(STDOUT, STDERR)->run($arguments));
