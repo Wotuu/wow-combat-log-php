@@ -166,6 +166,28 @@ final class CombatLogEntryTest extends TestCase
     #[Test]
     #[Group('CombatLog')]
     #[Group('CombatLogEntry')]
+    public function parseEvent_givenAnEventWithTooFewParameters_throwsWithoutWritingOutput(): void
+    {
+        // Arrange
+        $combatLogEntry = new CombatLogEntry('6/11/2026 22:21:11.5382  SPELL_CAST_SUCCESS,Player-1-0A,"Source",0x511,0x0');
+
+        // Act
+        $exception = null;
+
+        try {
+            $combatLogEntry->parseEvent();
+        } catch (InvalidArgumentException $invalidArgumentException) {
+            $exception = $invalidArgumentException;
+        }
+
+        // Assert
+        Assert::assertStringStartsWith('Invalid parameter count', $exception?->getMessage() ?? '');
+        $this->expectOutputString('');
+    }
+
+    #[Test]
+    #[Group('CombatLog')]
+    #[Group('CombatLogEntry')]
     public function parseEvent_givenAKnownStrayLineWithoutATimestamp_returnsNull(): void
     {
         // Arrange
