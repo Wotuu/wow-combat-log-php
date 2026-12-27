@@ -4,6 +4,7 @@ namespace Wotuu\WowCombatLog\SpecialEvents\EnvironmentalDamage\Versions\V9;
 
 use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\Traits\AllowsMissingAdvancedData;
 use Override;
 
 /**
@@ -15,6 +16,8 @@ use Override;
  */
 class EnvironmentalDamageV9 extends SpecialEvent
 {
+    use AllowsMissingAdvancedData;
+
     /**
      * @return HasParameters|$this
      */
@@ -29,5 +32,10 @@ class EnvironmentalDamageV9 extends SpecialEvent
     public function getParameterCount(): int
     {
         return 35;
+    }
+
+    protected function getParameterCountWithoutAdvancedData(): int
+    {
+        return 19;
     }
 }

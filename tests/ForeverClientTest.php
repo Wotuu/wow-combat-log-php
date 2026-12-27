@@ -76,7 +76,8 @@ final class ForeverClientTest extends TestCase
     }
 
     /**
-     * This client writes the advanced data whatever its header says about advanced logging.
+     * The header's advanced logging flag does not choose the layout: a line with the advanced data is an advanced event
+     * whatever the flag says.
      */
     #[Test]
     #[DataProvider('parseEvent_givenTheHeaderOfTheForeverClient_returnsItsRegisteredVersion_dataProvider')]

@@ -5,6 +5,7 @@ namespace Wotuu\WowCombatLog\SpecialEvents\DamageShield\Versions\V9;
 use Wotuu\WowCombatLog\CombatEvents\Interfaces\HasParameters;
 use Wotuu\WowCombatLog\SpecialEvents\DamageShield\DamageShieldInterface;
 use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\Traits\AllowsMissingAdvancedData;
 use Override;
 
 /**
@@ -16,6 +17,8 @@ use Override;
  */
 class DamageShieldV9 extends SpecialEvent implements DamageShieldInterface
 {
+    use AllowsMissingAdvancedData;
+
     /**
      * @return HasParameters|$this
      */
@@ -30,5 +33,10 @@ class DamageShieldV9 extends SpecialEvent implements DamageShieldInterface
     public function getParameterCount(): int
     {
         return 37;
+    }
+
+    protected function getParameterCountWithoutAdvancedData(): int
+    {
+        return 21;
     }
 }
