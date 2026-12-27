@@ -195,6 +195,87 @@ class CombatLogStringParserParseCombatLogLineTest extends TestCase
                     '',
                 ],
             ],
+            'Quoted Names With Spaces, Brackets And Parentheses' => [
+                'line'     => 'SPELL_DAMAGE,"Some Body-Realm-EU",0x511,"Bolt (Rank 1) [x]",-1.5,nil',
+                'expected' => [
+                    'SPELL_DAMAGE',
+                    'Some Body-Realm-EU',
+                    '0x511',
+                    'Bolt (Rank 1) [x]',
+                    '-1.5',
+                    'nil',
+                ],
+            ],
+            'Whitespace Inside Quotes Is Kept' => [
+                'line'     => 'a," b ",c',
+                'expected' => [
+                    'a',
+                    ' b ',
+                    'c',
+                ],
+            ],
+            'Whitespace Around Quotes Is Trimmed' => [
+                'line'     => 'a, "b" ,c',
+                'expected' => [
+                    'a',
+                    'b',
+                    'c',
+                ],
+            ],
+            'Nul Bytes Around Values Are Trimmed' => [
+                'line'     => "a,\0b\0,c",
+                'expected' => [
+                    'a',
+                    'b',
+                    'c',
+                ],
+            ],
+            'Newline After The Last Value Is Trimmed' => [
+                'line'     => "a,b\n",
+                'expected' => [
+                    'a',
+                    'b',
+                ],
+            ],
+            'Quoted Empty Value Between Values' => [
+                'line'     => 'a,"",b',
+                'expected' => [
+                    'a',
+                    '',
+                    'b',
+                ],
+            ],
+            'Trailing Separator After A Quoted Value' => [
+                'line'     => 'a,"b",',
+                'expected' => [
+                    'a',
+                    'b',
+                ],
+            ],
+            'Quotes Inside A Value Are Kept' => [
+                'line'     => 'a,b"c"d,e',
+                'expected' => [
+                    'a',
+                    'b"c"d',
+                    'e',
+                ],
+            ],
+            'Text After A Closing Quote Stays In The Value' => [
+                'line'     => 'a,"b"c,d',
+                'expected' => [
+                    'a',
+                    'b"c',
+                    'd',
+                ],
+            ],
+            'Parentheses In An Unquoted Value' => [
+                'line'     => 'a,b(1,2),c',
+                'expected' => [
+                    'a',
+                    'b(1,2)',
+                    'c',
+                ],
+            ],
             'Nested Parentheses Outside Brackets' => [
                 'line'     => '((1,2),3),4',
                 'expected' => [
@@ -261,6 +342,14 @@ class CombatLogStringParserParseCombatLogLineTest extends TestCase
             'Malformed Input (Unescaped Quote After An Escaped One)' => [
                 'line'            => 'a,\\"b",c',
                 'expectedMessage' => 'Unbalanced quotes in string a,\\"b",c',
+            ],
+            'Malformed Input (Unbalanced Quote At The End Of A Value)' => [
+                'line'            => 'a,b",c',
+                'expectedMessage' => 'Unbalanced quotes in string a,b",c',
+            ],
+            'Malformed Input (Quoted Value Ending In An Escaped Quote)' => [
+                'line'            => 'a,"b\\",c',
+                'expectedMessage' => 'Unbalanced quotes in string a,"b\\",c',
             ],
             'Malformed Input (Line Ending In An Unbalanced Bracket)' => [
                 'line'            => 'a,b]',

@@ -13,11 +13,22 @@ class CombatLogStringParser
     private const string CONTROL_CHARACTERS = '"[]()';
 
     /**
+     * A line whose values are all either `"quoted"`, without a comma or a backslash inside, or free of quotes,
+     * brackets and whitespace. The last value may not be empty.
+     */
+    private const string PLAIN_LINE_PATTERN = '/^(?:(?:"[^",\\\\]*"|[^",\[\]()\s\0]*+),)*+(?:"[^",\\\\]*"|[^",\[\]()\s\0]++)\z/';
+
+    /**
      * @param  string             $line
      * @return array<int, string>
      */
     public static function parseCombatLogLine(string $line): array
     {
+        // Nearly every line: no comma is part of a value and no quote is, so explode() finds the same values
+        if (preg_match(self::PLAIN_LINE_PATTERN, $line) === 1) {
+            return explode(',', str_replace('"', '', $line));
+        }
+
         $result              = [];
         $current             = '';
         $bracketLevel        = 0;
