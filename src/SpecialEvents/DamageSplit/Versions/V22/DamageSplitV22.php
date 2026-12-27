@@ -4,6 +4,7 @@ namespace Wotuu\WowCombatLog\SpecialEvents\DamageSplit\Versions\V22;
 
 use Wotuu\WowCombatLog\SpecialEvents\DamageSplit\DamageSplitInterface;
 use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
+use Wotuu\WowCombatLog\SpecialEvents\Traits\AllowsMissingAdvancedData;
 use Override;
 
 /**
@@ -17,6 +18,8 @@ use Override;
  */
 class DamageSplitV22 extends SpecialEvent implements DamageSplitInterface
 {
+    use AllowsMissingAdvancedData;
+
     #[Override]
     public function setParameters(array $parameters): self
     {
@@ -28,5 +31,10 @@ class DamageSplitV22 extends SpecialEvent implements DamageSplitInterface
     public function getParameterCount(): int
     {
         return 41;
+    }
+
+    protected function getParameterCountWithoutAdvancedData(): int
+    {
+        return 22;
     }
 }
