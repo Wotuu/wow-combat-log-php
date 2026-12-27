@@ -34,6 +34,9 @@ class MissedBuilder implements SuffixBuilderInterface
                 CombatLogVersion::RETAIL_10_1_0 => MissedV20::class,
                 CombatLogVersion::RETAIL_11_0_5 => MissedV22::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => MissedV22::class,
+            ],
         ];
     }
 }

@@ -6,6 +6,7 @@ use Wotuu\WowCombatLog\CombatLogLineage;
 use Wotuu\WowCombatLog\CombatLogVersion;
 use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V21\CombatantInfoV21;
 use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V22\CombatantInfoV22;
+use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V22Forever\CombatantInfoV22Forever;
 use Wotuu\WowCombatLog\SpecialEvents\CombatantInfo\Versions\V9SoD\CombatantInfoV9SoD;
 use Wotuu\WowCombatLog\SpecialEvents\SpecialEvent;
 use Wotuu\WowCombatLog\SpecialEvents\SpecialEventBuilderInterface;
@@ -43,6 +44,9 @@ class CombatantInfoBuilder implements SpecialEventBuilderInterface
             CombatLogLineage::Retail->value => [
                 CombatLogVersion::RETAIL_10_1_0 => CombatantInfoV21::class,
                 CombatLogVersion::RETAIL_12_0_1 => CombatantInfoV22::class,
+            ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => CombatantInfoV22Forever::class,
             ],
         ];
     }

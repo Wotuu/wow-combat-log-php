@@ -40,6 +40,9 @@ final class CombatLogLineageTest extends TestCase
             'retail 10.1.0'           => [CombatLogVersion::RETAIL_10_1_0, CombatLogLineage::Retail],
             'retail 12.1.0'           => [CombatLogVersion::RETAIL_12_1_0, CombatLogLineage::Retail],
             'unregistered old retail' => [19_009_002_007, CombatLogLineage::Retail],
+            'forever 1.60.1'          => [CombatLogVersion::FOREVER_1_60_1, CombatLogLineage::Forever],
+            'unregistered forever'    => [23_001_061_000, CombatLogLineage::Forever],
+            'classic era 1.60.1'      => [9_001_060_001, CombatLogLineage::Classic],
         ];
     }
 
@@ -68,6 +71,9 @@ final class CombatLogLineageTest extends TestCase
             'unregistered newer retail'   => [22_012_009_009, true],
             'retail older than supported' => [CombatLogVersion::RETAIL_10_1_0 - 1, false],
             'shadowlands retail'          => [19_009_002_007, false],
+            'oldest forever'              => [CombatLogVersion::FOREVER_1_60_1, true],
+            'unregistered newer forever'  => [22_001_061_000, true],
+            'forever too old to support'  => [CombatLogVersion::FOREVER_1_60_1 - 1, false],
         ];
     }
 

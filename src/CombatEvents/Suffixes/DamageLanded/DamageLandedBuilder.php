@@ -32,6 +32,9 @@ class DamageLandedBuilder implements SuffixBuilderInterface
                 CombatLogVersion::RETAIL_10_1_0 => DamageLandedV20::class,
                 CombatLogVersion::RETAIL_11_0_5 => DamageLandedV22::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => DamageLandedV22::class,
+            ],
         ];
     }
 }

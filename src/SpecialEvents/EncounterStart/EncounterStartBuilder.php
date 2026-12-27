@@ -41,6 +41,9 @@ class EncounterStartBuilder implements SpecialEventBuilderInterface
             CombatLogLineage::Retail->value => [
                 CombatLogVersion::RETAIL_10_1_0 => EncounterStartV20::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => EncounterStartV20::class,
+            ],
         ];
     }
 }

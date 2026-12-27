@@ -32,6 +32,9 @@ class DamageSupportBuilder implements SuffixBuilderInterface
                 CombatLogVersion::RETAIL_10_1_0 => DamageSupportV20::class,
                 CombatLogVersion::RETAIL_11_0_5 => DamageSupportV22::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => DamageSupportV22::class,
+            ],
         ];
     }
 }
