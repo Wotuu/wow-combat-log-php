@@ -14,7 +14,7 @@ use InvalidArgumentException;
 class CombatLogEntry
 {
     /**
-     * Tried in order in {@see parseTimestamp()}; the first match wins and is memoized. Order is
+     * Tried in order in {@see parseTimestampByDateFormat()}; the first match wins and is memoized. Order is
      * load-bearing only if a future entry overlaps with an earlier one - today none do.
      */
     public const DATE_FORMATS = [
@@ -60,8 +60,17 @@ class CombatLogEntry
         'COMBAT_LOG_VERSION,20,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,11.0.0,PROJECT_ID,1',
     ];
 
+    /** The date and time up to the second, three digits of milliseconds, and the UTC offset that follows them. */
+    private const string DATED_TIMESTAMP_PATTERN = '/^(\d+\/\d+\/\d+ \d+:\d+:\d+)\.(\d{3})(-?\d+)$/D';
+
     /** @var int|null Remembers what date format was last found in the combat log and uses that for subsequent format parses first. */
     private static ?int $previousDateFormat = null;
+
+    /** @var Carbon|null The last dated timestamp; about a hundred lines in a row differ from it only in their milliseconds. */
+    private static ?Carbon $previousTimestamp = null;
+
+    /** @var string|null Everything {@see $previousTimestamp} depends on, except its milliseconds. */
+    private static ?string $previousTimestampKey = null;
 
     private ?Carbon $parsedTimestamp = null;
 
@@ -155,6 +164,24 @@ class CombatLogEntry
     }
 
     private function parseTimestamp(string $timestamp): Carbon
+    {
+        // Without a year the result depends on the current one
+        if (!preg_match(self::DATED_TIMESTAMP_PATTERN, $timestamp, $matches)) {
+            return $this->parseTimestampByDateFormat($timestamp);
+        }
+
+        [, $second, $milliseconds, $utcOffset] = $matches;
+
+        $key = sprintf('%s|%s|%s', $second, $utcOffset, date_default_timezone_get());
+        if (self::$previousTimestamp === null || self::$previousTimestampKey !== $key) {
+            self::$previousTimestamp    = $this->parseTimestampByDateFormat($timestamp);
+            self::$previousTimestampKey = $key;
+        }
+
+        return (clone self::$previousTimestamp)->setMicrosecond((int)$milliseconds * 1000);
+    }
+
+    private function parseTimestampByDateFormat(string $timestamp): Carbon
     {
         $parsedTimestamp = null;
 
