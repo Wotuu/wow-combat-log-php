@@ -45,6 +45,9 @@ class EnvironmentalDamageBuilder implements SpecialEventBuilderInterface
                 CombatLogVersion::RETAIL_10_1_0 => EnvironmentalDamageV20::class,
                 CombatLogVersion::RETAIL_11_0_5 => EnvironmentalDamageV22::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => EnvironmentalDamageV22::class,
+            ],
         ];
     }
 }

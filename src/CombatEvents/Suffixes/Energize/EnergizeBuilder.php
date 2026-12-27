@@ -32,6 +32,9 @@ class EnergizeBuilder implements SuffixBuilderInterface
             CombatLogLineage::Retail->value => [
                 CombatLogVersion::RETAIL_10_1_0 => EnergizeV22::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => EnergizeV22::class,
+            ],
         ];
     }
 }

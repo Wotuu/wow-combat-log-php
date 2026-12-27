@@ -3,7 +3,7 @@
 Parses World of Warcraft combat log lines (`WoWCombatLog.txt`) into typed PHP event objects. Extracted from [Keystone.guru](https://keystone.guru), where it parses Mythic+ combat logs in production.
 
 - One raw line in, one event object out: no database, no framework.
-- Knows the format differences between client builds: Retail from 10.1.0 onwards, Classic and Season of Discovery.
+- Knows the format differences between client builds: Retail from 10.1.0 onwards, Classic, Season of Discovery and WoW: Forever.
 - Covers the prefix/suffix combat events (`SPELL_DAMAGE`, `SWING_MISSED`, `SPELL_AURA_APPLIED`, ...) and the special events (`CHALLENGE_MODE_START`, `ENCOUNTER_START`, `COMBATANT_INFO`, `UNIT_DIED`, `ZONE_CHANGE`, ...).
 
 ## Requirements

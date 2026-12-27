@@ -32,6 +32,9 @@ class AuraRemovedBuilder implements SuffixBuilderInterface
                 CombatLogVersion::RETAIL_10_1_0 => AuraRemovedV22::class,
                 CombatLogVersion::RETAIL_11_2_0 => AuraRemovedV22_1::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => AuraRemovedV22_1::class,
+            ],
         ];
     }
 }

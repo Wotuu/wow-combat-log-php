@@ -42,6 +42,9 @@ class DamageShieldMissedBuilder implements SpecialEventBuilderInterface
             CombatLogLineage::Retail->value => [
                 CombatLogVersion::RETAIL_10_1_0 => DamageShieldMissedV20::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => DamageShieldMissedV20::class,
+            ],
         ];
     }
 }

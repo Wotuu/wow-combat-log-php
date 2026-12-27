@@ -33,6 +33,9 @@ class AdvancedDataBuilder
                 CombatLogVersion::RETAIL_10_1_0 => AdvancedDataV20::class,
                 CombatLogVersion::RETAIL_11_0_5 => AdvancedDataV22::class,
             ],
+            CombatLogLineage::Forever->value => [
+                CombatLogVersion::FOREVER_1_60_1 => AdvancedDataV22::class,
+            ],
         ];
     }
 }
