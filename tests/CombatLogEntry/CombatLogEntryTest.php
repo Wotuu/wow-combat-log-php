@@ -9,6 +9,7 @@ use Wotuu\WowCombatLog\SpecialEvents\ZoneChange;
 use Carbon\Exceptions\InvalidFormatException;
 use Carbon\Carbon;
 use InvalidArgumentException;
+use LogicException;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -236,5 +237,136 @@ final class CombatLogEntryTest extends TestCase
 
         // Assert
         Assert::assertSame(CombatLogVersion::getLatestRetail(), $result?->getCombatLogVersion());
+    }
+
+    #[Test]
+    #[Group('CombatLog')]
+    #[Group('CombatLogEntry')]
+    #[DataProvider('parseEvent_givenAnEarlierLine_returnsTheTimestampOfTheLineItself_DataProvider')]
+    public function parseEvent_givenAnEarlierLine_returnsTheTimestampOfTheLineItself(string $earlierTimestamp, string $timestamp, string $expected): void
+    {
+        // Arrange
+        $this->parseTimestamp($earlierTimestamp);
+
+        // Act
+        $result = $this->parseTimestamp($timestamp);
+
+        // Assert
+        Assert::assertSame($expected, $result->format('Y-m-d H:i:s.u'));
+    }
+
+    /**
+     * @return array<string, array{0: string, 1: string, 2: string}>
+     */
+    public static function parseEvent_givenAnEarlierLine_returnsTheTimestampOfTheLineItself_DataProvider(): array
+    {
+        return [
+            'same second'                              => ['3/25/2026 10:36:28.9051', '3/25/2026 10:36:28.0421', '2026-03-25 10:36:28.042000'],
+            'same second, no milliseconds'             => ['3/25/2026 10:36:28.9051', '3/25/2026 10:36:28.0001', '2026-03-25 10:36:28.000000'],
+            'same second, one digit of milliseconds'   => ['3/25/2026 10:36:28.905-4', '3/25/2026 10:36:28.9-4', '2026-03-25 10:36:28.900000'],
+            'same second, two digits of milliseconds'  => ['3/25/2026 10:36:28.905-4', '3/25/2026 10:36:28.94-4', '2026-03-25 10:36:28.940000'],
+            'same second, other utc offset'            => ['3/25/2026 10:36:28.9051', '3/25/2026 10:36:28.042-10', '2026-03-25 10:36:28.042000'],
+            'next second'                              => ['3/25/2026 10:36:28.9051', '3/25/2026 10:36:29.0421', '2026-03-25 10:36:29.042000'],
+            'same time on another day'                 => ['3/25/2026 10:36:28.9051', '3/26/2026 10:36:28.0421', '2026-03-26 10:36:28.042000'],
+            'same second, a day the month has not got' => ['2/30/2024 21:20:10.9411', '2/30/2024 21:20:10.0421', '2024-03-01 21:20:10.042000'],
+        ];
+    }
+
+    #[Test]
+    #[Group('CombatLog')]
+    #[Group('CombatLogEntry')]
+    #[DataProvider('parseEvent_givenAnInvalidTimestampAfterAValidOne_throwsInvalidArgumentException_DataProvider')]
+    public function parseEvent_givenAnInvalidTimestampAfterAValidOne_throwsInvalidArgumentException(string $timestamp): void
+    {
+        // Arrange
+        $this->parseTimestamp('3/25/2026 10:36:28.9411');
+
+        // Assert
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(sprintf('Unable to parse datetime: %s', $timestamp));
+
+        // Act
+        $this->parseTimestamp($timestamp);
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function parseEvent_givenAnInvalidTimestampAfterAValidOne_throwsInvalidArgumentException_DataProvider(): array
+    {
+        return [
+            'no utc offset'                                     => ['3/25/2026 10:36:28.941'],
+            'utc offset out of range'                           => ['3/25/2026 10:36:28.94115'],
+            'one digit of seconds, the other in the utc offset' => ['3/25/2026 10:36:2.94181'],
+        ];
+    }
+
+    #[Test]
+    #[Group('CombatLog')]
+    #[Group('CombatLogEntry')]
+    public function parseEvent_givenTheTimestampOfAnEarlierLineWasChanged_returnsTheTimestampOfTheLineItself(): void
+    {
+        // Arrange
+        $earlierTimestamp = $this->parseTimestamp('3/25/2026 10:36:28.9051');
+        $earlierTimestamp->addYear();
+
+        // Act
+        $result = $this->parseTimestamp('3/25/2026 10:36:28.0421');
+
+        // Assert
+        Assert::assertSame('2026-03-25 10:36:28.042000', $result->format('Y-m-d H:i:s.u'));
+        Assert::assertSame('2027-03-25 10:36:28.905000', $earlierTimestamp->format('Y-m-d H:i:s.u'));
+    }
+
+    #[Test]
+    #[Group('CombatLog')]
+    #[Group('CombatLogEntry')]
+    public function parseEvent_givenTheDefaultTimezoneChanged_returnsATimestampInTheNewTimezone(): void
+    {
+        // Arrange
+        $defaultTimezone = date_default_timezone_get();
+
+        try {
+            date_default_timezone_set('UTC');
+            $this->parseTimestamp('3/25/2026 10:36:28.9051');
+            date_default_timezone_set('America/New_York');
+
+            // Act
+            $result = $this->parseTimestamp('3/25/2026 10:36:28.9051');
+        } finally {
+            date_default_timezone_set($defaultTimezone);
+        }
+
+        // Assert
+        Assert::assertSame('2026-03-25 10:36:28 America/New_York', $result->format('Y-m-d H:i:s e'));
+    }
+
+    #[Test]
+    #[Group('CombatLog')]
+    #[Group('CombatLogEntry')]
+    public function parseEvent_givenTheYearChangedSinceTheSameTimestampWithoutAYear_returnsATimestampInTheNewYear(): void
+    {
+        try {
+            // Arrange
+            Carbon::setTestNow('2025-07-01 00:00:00');
+            $this->parseTimestamp('3/25 10:36:28.905');
+            Carbon::setTestNow('2026-07-01 00:00:00');
+
+            // Act
+            $result = $this->parseTimestamp('3/25 10:36:28.905');
+        } finally {
+            Carbon::setTestNow();
+        }
+
+        // Assert
+        Assert::assertSame('2026-03-25 10:36:28.905000', $result->format('Y-m-d H:i:s.u'));
+    }
+
+    private function parseTimestamp(string $timestamp): Carbon
+    {
+        $combatLogEntry = new CombatLogEntry(sprintf('%s  ZONE_CHANGE,2526,"Algeth\'ar Academy",23', $timestamp));
+        $combatLogEntry->parseEvent();
+
+        return $combatLogEntry->getParsedTimestamp() ?? throw new LogicException('The line has no timestamp');
     }
 }
